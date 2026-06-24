@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GLORIOUS GAMING HUB | The Ultimate PS5 Experience</title>
+  <meta name="description" content="A premium and immersive frame-by-frame scroll animation experience built with HTML5 Canvas and modern styling.">
+  
+  <!-- Tailwind CSS and Plugins -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  
+  <!-- Google Fonts & Material Symbols -->
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@700&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  
+  <!-- Tailwind Config -->
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface": "#121414",
+            "secondary-container": "#00eefc",
+            "on-primary-fixed": "#001c3a",
+            "tertiary-fixed": "#e5e2e1",
+            "on-error": "#690005",
+            "on-background": "#e3e2e2",
+            "on-primary-fixed-variant": "#004785",
+            "inverse-primary": "#005fae",
+            "surface-tint": "#a5c8ff",
+            "on-surface": "#e3e2e2",
+            "on-primary-container": "#f4f6ff",
+            "primary-fixed": "#d4e3ff",
+            "on-secondary-fixed-variant": "#004f54",
+            "on-tertiary-fixed-variant": "#474646",
+            "primary-fixed-dim": "#a5c8ff",
+            "inverse-on-surface": "#2f3131",
+            "on-tertiary-fixed": "#1c1b1b",
+            "surface-container-high": "#292a2a",
+            "secondary": "#d3fbff",
+            "on-secondary-fixed": "#002022",
+            "on-tertiary-container": "#faf6f6",
+            "tertiary-fixed-dim": "#c9c6c5",
+            "on-error-container": "#ffdad6",
+            "on-secondary": "#00363a",
+            "secondary-fixed-dim": "#00dbe9",
+            "error": "#ffb4ab",
+            "surface-container-low": "#1a1c1c",
+            "primary": "#a5c8ff",
+            "surface-dim": "#121414",
+            "error-container": "#93000a",
+            "on-secondary-container": "#00686f",
+            "outline-variant": "#414752",
+            "outline": "#8b919e",
+            "background": "#121414",
+            "on-tertiary": "#313030",
+            "surface-bright": "#383939",
+            "tertiary-container": "#727171",
+            "surface-container-highest": "#343535",
+            "primary-container": "#0072ce",
+            "on-primary": "#00315e",
+            "surface-variant": "#343535",
+            "surface-container": "#1e2020",
+            "surface-container-lowest": "#0d0e0f",
+            "tertiary": "#c9c6c5",
+            "inverse-surface": "#e3e2e2",
+            "secondary-fixed": "#7df4ff",
+            "on-surface-variant": "#c1c7d4"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "base": "8px",
+            "margin-mobile": "16px",
+            "container-max": "1440px",
+            "gutter": "24px",
+            "margin-desktop": "64px"
+          },
+          "fontFamily": {
+            "headline-md": ["Sora"],
+            "headline-lg-mobile": ["Sora"],
+            "display-lg": ["Sora"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-lg": ["Sora"],
+            "label-caps": ["JetBrains Mono"]
+          },
+          "fontSize": {
+            "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+            "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+            "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+            "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+            "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+            "headline-lg": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+            "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700"}]
+          }
+        },
+      },
+    }
+  </script>
+  
+  <!-- Custom Core Styles -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Page-Specific Styles from code.html -->
+  <style>
+    .glass {
+        background: rgba(255, 255, 255, 0.04);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+    }
+    .glass-border {
+        border: 1px solid rgba(165, 200, 255, 0.1);
+    }
+    .neon-glow {
+        box-shadow: 0 0 20px rgba(165, 200, 255, 0.15);
+    }
+    .neon-text {
+        text-shadow: 0 0 10px rgba(165, 200, 255, 0.5);
+    }
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="text-on-surface font-body-md selection:bg-primary selection:text-on-primary">
+
+  <!-- Loading Overlay -->
+  <div id="loader-overlay">
+    <div class="loader-card">
+      <div class="loader-logo">GLORIOUS<span>.</span></div>
+      <div class="loader-spinner">
+        <div class="spinner-ring"></div>
+        <div class="spinner-ring-inner"></div>
+      </div>
+      <div class="progress-container">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+      <div id="loader-status" class="loader-status">Initializing frames... (0/210)</div>
+    </div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-[0_0_20px_rgba(165,200,255,0.1)]">
+    <nav class="flex justify-between items-center w-full px-margin-desktop py-4 max-w-container-max mx-auto">
+      <div class="flex items-center gap-8">
+        <a class="text-headline-md font-headline-md font-extrabold tracking-tighter text-primary no-underline" href="#scroll-container">GLORIOUS</a>
+        <div class="hidden md:flex gap-6">
+          <a class="text-label-caps font-label-caps text-primary border-b-2 border-primary pb-1 no-underline" href="#scroll-container">Home</a>
+          <a class="text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors no-underline" href="#experience">Experience</a>
+          <a class="text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors no-underline" href="#games">Games</a>
+          <a class="text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors no-underline" href="#membership">Membership</a>
+          <a class="text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors no-underline" href="#booking">Lounge</a>
+        </div>
+      </div>
+      <div class="flex items-center gap-4">
+        <button class="hidden md:block text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-all bg-transparent border-0 cursor-pointer">Login</button>
+        <a class="bg-primary text-on-primary font-bold px-6 py-2 rounded-lg hover:scale-95 transition-all duration-150 active:shadow-inner no-underline inline-block text-center text-sm" href="#booking">Book Now</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mouse Scroll Indicator -->
+  <div class="scroll-indicator" id="scroll-hint">
+    <span class="scroll-text">Scroll to animate</span>
+    <div class="scroll-mouse">
+      <div class="scroll-wheel"></div>
+    </div>
+  </div>
+
+  <!-- Scroll Animation Container -->
+  <main id="scroll-container">
+    <!-- Sticky Canvas wrapper -->
+    <div class="canvas-wrapper">
+      <canvas id="animation-canvas"></canvas>
+    </div>
+
+    <!-- Narratives that fade in/out -->
+    <div class="story-overlay">
+      <section class="story-section" id="story-hero">
+        <h1 class="text-headline-lg-mobile md:text-display-lg font-display-lg leading-tight text-white font-extrabold tracking-tight">
+          <span class="text-primary neon-text">Glorious Gaming Hub</span>
+        </h1>
+        <p class="text-body-lg text-on-surface-variant font-body-lg max-w-2xl mx-auto mt-4">
+          The Ultimate Destination for Gamers
+        </p>
+      </section>
+
+
+    </div>
+  </main>
+
+  <!-- The Experience Section -->
+  <section id="experience" class="py-24 bg-surface-container-lowest relative z-10">
+    <div class="max-w-container-max mx-auto px-margin-desktop">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter items-center">
+        <div class="space-y-12">
+          <div>
+            <h2 class="text-headline-lg font-headline-lg mb-4 text-white">Elite <span class="text-primary">Performance</span>.</h2>
+            <p class="text-body-lg text-on-surface-variant">We've curated every element of the lounge to ensure zero latency and maximum comfort. This isn't just gaming; it's professional-grade immersion.</p>
+          </div>
+          <div class="space-y-8">
+            <div class="flex gap-6 group">
+              <div class="flex-shrink-0 w-14 h-14 glass glass-border rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined text-primary text-3xl">sports_esports</span>
+              </div>
+              <div>
+                <h3 class="text-headline-md font-headline-md mb-2 text-white">PS5 DualSense Precision</h3>
+                <p class="text-on-surface-variant">Every station features the latest PlayStation 5 consoles, leveraging haptic feedback and adaptive triggers for unmatched tactile response.</p>
+              </div>
+            </div>
+            <div class="flex gap-6 group">
+              <div class="flex-shrink-0 w-14 h-14 glass glass-border rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined text-primary text-3xl">monitor</span>
+              </div>
+              <div>
+                <h3 class="text-headline-md font-headline-md mb-2 text-white">High-Refresh Display</h3>
+                <p class="text-on-surface-variant">Ultra-responsive 4K 120Hz monitors ensure crystal clear visuals and lightning-fast frame rates for competitive gameplay.</p>
+              </div>
+            </div>
+            <div class="flex gap-6 group">
+              <div class="flex-shrink-0 w-14 h-14 glass glass-border rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined text-primary text-3xl">chair</span>
+              </div>
+              <div>
+                <h3 class="text-headline-md font-headline-md mb-2 text-white">Pro Ergonomic Setup</h3>
+                <p class="text-on-surface-variant">Custom ergonomic racing chairs designed for marathon sessions, providing full lumbar support and premium comfort.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="relative mt-12 lg:mt-0">
+          <div class="absolute -inset-4 bg-primary/20 blur-3xl rounded-full opacity-30"></div>
+          <div class="relative glass glass-border p-4 rounded-3xl overflow-hidden shadow-2xl">
+            <img class="w-full h-auto rounded-2xl object-cover aspect-[4/5]" data-alt="A cinematic close-up shot of a high-end PlayStation 5 console glowing with blue neon light in a dark, ultra-modern gaming lounge. The background shows blurred ergonomic gaming chairs and sleek hardware, emphasizing a high-tech atmosphere with deep blacks and vibrant electric blue highlights. Professional photography style with shallow depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBA5YUDDOhq85odRzE0AOj5fUe1R4lcK_ESW2seKqpFdceC-ttWqXkqvURbjFGmsDTlf-CbEFn9dbISKaaSdgjIiSAtv1FoJRmdd2_aPaFctb9kjfJA6FZWcZW8dz75Nx47l-QkjqFbSwZ0FqsHzLZ_SCviuq8PL4ceBp4E8BuPOlAVeyU4h1ZroPwfUS7Vut0-TkN2N6iOMvf9sPljydZPjcl3LTZ4RcMXfmJdHcOqmqUs3qkMh4sK_QCUEXYw8lDet7hUXmb00V0Q"/>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Games Bento Grid -->
+  <section id="games" class="py-24 relative z-10">
+    <div class="max-w-container-max mx-auto px-margin-desktop">
+      <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+        <div class="max-w-xl">
+          <h2 class="text-headline-lg font-headline-lg text-white">Play the <span class="text-primary">Greatest Hits</span>.</h2>
+          <p class="text-body-lg text-on-surface-variant">From epic single-player journeys to competitive online arenas, our library is fully loaded with the latest titles.</p>
+        </div>
+        <button class="text-label-caps font-label-caps text-primary border-b border-primary hover:pb-2 transition-all bg-transparent border-0 cursor-pointer">View Full Library</button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+        <!-- Spider-Man Card -->
+        <div class="group relative overflow-hidden rounded-3xl glass-border aspect-[3/4]">
+          <img class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A stunning promotional key art image for Marvel's Spider-Man 2 on PS5, featuring Peter Parker and Miles Morales in dynamic action poses against a New York City skyline at dusk. The lighting is dramatic, with warm oranges from the sunset contrasting with the cool blue tones of the city's shadows. High fidelity and cinematic quality." src="https://cdn.akamai.steamstatic.com/steam/apps/2651280/library_600x900.jpg"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent flex flex-col justify-end p-8">
+            <span class="text-label-caps font-label-caps text-secondary bg-secondary/10 w-fit px-3 py-1 rounded-full mb-3">Adventure</span>
+            <h3 class="text-headline-md font-headline-md text-white mb-2">Spider-Man 2</h3>
+            <p class="text-white/70 text-sm line-clamp-2">Swing through a larger-than-ever Marvel’s New York in stunning 4K.</p>
+          </div>
+        </div>
+        <!-- God of War Card -->
+        <div class="group relative overflow-hidden rounded-3xl glass-border aspect-[3/4]">
+          <img class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Official cover artwork for God of War Ragnarok, showing Kratos and Atreus standing on a frozen lake in a winter landscape. The atmospheric lighting is cold and majestic, with a sense of impending doom and epic scale. High-end digital art style with intense detail on the characters' furs and weapons." src="https://cdn.akamai.steamstatic.com/steam/apps/2322010/library_600x900.jpg"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent flex flex-col justify-end p-8">
+            <span class="text-label-caps font-label-caps text-secondary bg-secondary/10 w-fit px-3 py-1 rounded-full mb-3">Action</span>
+            <h3 class="text-headline-md font-headline-md text-white mb-2">God of War Ragnarök</h3>
+            <p class="text-white/70 text-sm line-clamp-2">Embark on an epic and heartfelt journey as Kratos and Atreus struggle with holding on and letting go.</p>
+          </div>
+        </div>
+        <!-- FC24 Card -->
+        <div class="group relative overflow-hidden rounded-3xl glass-border aspect-[3/4]">
+          <img class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Vibrant digital art for EA Sports FC 24, featuring elite soccer players in an action-packed stadium environment under bright floodlights. The aesthetic is energetic and hyper-realistic, focusing on the thrill of the match with saturated colors and sharp, high-performance visual fidelity." src="https://cdn.akamai.steamstatic.com/steam/apps/2195250/library_600x900.jpg"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent flex flex-col justify-end p-8">
+            <span class="text-label-caps font-label-caps text-secondary bg-secondary/10 w-fit px-3 py-1 rounded-full mb-3">Sports</span>
+            <h3 class="text-headline-md font-headline-md text-white mb-2">FC24</h3>
+            <p class="text-white/70 text-sm line-clamp-2">The World's Game comes to life with unmatched realism and the HyperMotionV technology.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Membership Section -->
+  <section id="membership" class="py-24 bg-surface-container-low relative overflow-hidden z-10">
+    <div class="absolute top-0 right-0 w-1/2 h-full bg-primary/5 blur-[150px] rounded-full pointer-events-none"></div>
+    <div class="max-w-container-max mx-auto px-margin-desktop relative z-10 text-center mb-16">
+      <h2 class="text-headline-lg font-headline-lg mb-4 text-white">Elite <span class="text-primary">Memberships</span></h2>
+      <p class="text-body-lg text-on-surface-variant max-w-2xl mx-auto">Choose your level and unlock exclusive perks, early access to tournaments, and VIP lounge amenities.</p>
+    </div>
+    <div class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-1 md:grid-cols-3 gap-gutter relative z-10">
+      <!-- Noob Tier -->
+      <div class="glass glass-border p-10 rounded-3xl flex flex-col transition-transform hover:-translate-y-2 duration-300">
+        <div class="mb-8">
+          <h3 class="text-headline-md font-headline-md mb-2 text-white">Noob</h3>
+          <p class="text-label-caps font-label-caps text-on-surface-variant tracking-widest uppercase">Casual Entry</p>
+        </div>
+        <div class="mb-8">
+          <span class="text-display-lg font-display-lg text-white">$29</span>
+          <span class="text-on-surface-variant">/month</span>
+        </div>
+        <ul class="space-y-4 mb-12 flex-grow text-left">
+          <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-xl">check</span> 10 Gaming Hours</li>
+          <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-xl">check</span> Member Rates</li>
+          <li class="flex items-center gap-3 text-on-surface-variant"><span class="material-symbols-outlined text-xl opacity-20">close</span> Tournament Access</li>
+          <li class="flex items-center gap-3 text-on-surface-variant"><span class="material-symbols-outlined text-xl opacity-20">close</span> Free Lounge Drinks</li>
+        </ul>
+        <button class="w-full glass glass-border py-4 rounded-xl text-label-caps font-label-caps hover:bg-white/5 transition-colors cursor-pointer text-white">Select Tier</button>
+      </div>
+      <!-- Pro Tier -->
+      <div class="glass glass-border p-1 border-primary/30 relative transform md:scale-105 shadow-[0_0_40px_rgba(165,200,255,0.15)] transition-transform hover:-translate-y-2 duration-300">
+        <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-on-primary px-4 py-1 rounded-full text-label-caps font-label-caps">Most Popular</div>
+        <div class="p-10 rounded-[calc(1.5rem-4px)] flex flex-col h-full bg-surface-container">
+          <div class="mb-8">
+            <h3 class="text-headline-md font-headline-md mb-2 text-primary">Pro</h3>
+            <p class="text-label-caps font-label-caps text-on-surface-variant tracking-widest uppercase">The Sweet Spot</p>
+          </div>
+          <div class="mb-8">
+            <span class="text-display-lg font-display-lg text-white">$79</span>
+            <span class="text-on-surface-variant">/month</span>
+          </div>
+          <ul class="space-y-4 mb-12 flex-grow text-left">
+            <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-xl">check</span> 40 Gaming Hours</li>
+            <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-xl">check</span> 50% Off Extra Hours</li>
+            <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-xl">check</span> 1 Tournament Entry</li>
+            <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-xl">check</span> Basic Lounge Access</li>
+          </ul>
+          <button class="w-full bg-primary text-on-primary py-4 rounded-xl text-label-caps font-label-caps hover:shadow-lg hover:brightness-110 transition-all cursor-pointer">Go Pro</button>
+        </div>
+      </div>
+      <!-- Legend Tier -->
+      <div class="glass glass-border p-10 rounded-3xl flex flex-col transition-transform hover:-translate-y-2 duration-300">
+        <div class="mb-8">
+          <h3 class="text-headline-md font-headline-md mb-2 text-white">Legend</h3>
+          <p class="text-label-caps font-label-caps text-on-surface-variant tracking-widest uppercase">Elite Status</p>
+        </div>
+        <div class="mb-8">
+          <span class="text-display-lg font-display-lg text-secondary-fixed-dim">$199</span>
+          <span class="text-on-surface-variant">/month</span>
+        </div>
+        <ul class="space-y-4 mb-12 flex-grow text-left">
+          <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-xl">check</span> Unlimited Hours</li>
+          <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-xl">check</span> All Tournaments Included</li>
+          <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-xl">check</span> VIP Private Booths</li>
+          <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-xl">check</span> Premium Drinks &amp; Snacks</li>
+        </ul>
+        <button class="w-full glass glass-border py-4 rounded-xl text-label-caps font-label-caps hover:bg-white/5 transition-colors cursor-pointer text-white">Go Legend</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location & Booking Section -->
+  <section id="booking" class="py-24 relative z-10">
+    <div class="max-w-container-max mx-auto px-margin-desktop">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+        <div class="space-y-12">
+          <div>
+            <h2 class="text-headline-lg font-headline-lg mb-4 text-white">Visit the <span class="text-primary">Hub</span>.</h2>
+            <p class="text-body-lg text-on-surface-variant">Find us in the heart of the city's tech district. We're open late every day for those midnight grinds.</p>
+          </div>
+          <div class="aspect-video rounded-3xl overflow-hidden glass-border grayscale hover:grayscale-0 transition-all duration-700">
+            <!-- Map Placeholder -->
+            <div class="w-full h-full bg-surface-container flex items-center justify-center relative overflow-hidden">
+              <div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: radial-gradient(circle at 2px 2px, #a5c8ff 1px, transparent 0); background-size: 24px 24px;"></div>
+              <div class="text-center z-10">
+                <span class="material-symbols-outlined text-primary text-5xl mb-4">location_on</span>
+                <p class="text-label-caps font-label-caps tracking-widest text-primary">Downtown San Francisco</p>
+                <p class="text-on-surface-variant text-sm mt-2">123 Gamer Way, Tech District</p>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-6">
+            <div>
+              <h4 class="text-label-caps font-label-caps text-primary mb-2">Opening Hours</h4>
+              <p class="text-on-surface-variant">Mon-Fri: 12pm - 2am</p>
+              <p class="text-on-surface-variant">Sat-Sun: 10am - 4am</p>
+            </div>
+            <div>
+              <h4 class="text-label-caps font-label-caps text-primary mb-2">Contact</h4>
+              <p class="text-on-surface-variant">hello@gloriousgaming.com</p>
+              <p class="text-on-surface-variant">+1 (555) 123-4567</p>
+            </div>
+          </div>
+        </div>
+        <div class="glass glass-border p-12 rounded-3xl shadow-2xl relative">
+          <div class="absolute top-0 right-0 w-32 h-32 bg-primary/10 blur-[80px] rounded-full pointer-events-none"></div>
+          <h3 class="text-headline-md font-headline-md mb-8 text-white">Secure Your Station</h3>
+          <form class="space-y-6">
+            <div class="space-y-2">
+              <label class="text-label-caps font-label-caps text-on-surface-variant">Full Name</label>
+              <input class="w-full bg-black border-0 border-b border-outline-variant focus:border-primary focus:ring-0 text-on-surface transition-all py-3" placeholder="Enter your name" type="text"/>
+            </div>
+            <div class="grid grid-cols-2 gap-6">
+              <div class="space-y-2">
+                <label class="text-label-caps font-label-caps text-on-surface-variant">Date</label>
+                <input class="w-full bg-black border-0 border-b border-outline-variant focus:border-primary focus:ring-0 text-on-surface transition-all py-3" type="date"/>
+              </div>
+              <div class="space-y-2">
+                <label class="text-label-caps font-label-caps text-on-surface-variant">Time</label>
+                <input class="w-full bg-black border-0 border-b border-outline-variant focus:border-primary focus:ring-0 text-on-surface transition-all py-3" type="time"/>
+              </div>
+            </div>
+            <div class="space-y-2">
+              <label class="text-label-caps font-label-caps text-on-surface-variant">Station Type</label>
+              <select class="w-full bg-black border-0 border-b border-outline-variant focus:border-primary focus:ring-0 text-on-surface transition-all py-3">
+                <option>Standard PS5 Pro</option>
+                <option>Private Booth (2p)</option>
+                <option>Ultimate VIP Suite</option>
+              </select>
+            </div>
+            <button class="w-full bg-primary text-on-primary py-5 rounded-xl font-bold tracking-wide hover:brightness-110 active:scale-[0.98] transition-all shadow-[0_0_20px_rgba(165,200,255,0.1)] cursor-pointer" type="submit">
+              Confirm Booking
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-surface-container-lowest border-t border-white/5 py-12 relative z-10">
+    <div class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-1 md:grid-cols-4 gap-gutter">
+      <div class="col-span-1 md:col-span-1">
+        <a class="text-headline-md font-headline-md font-bold text-primary block mb-6" href="#">GLORIOUS</a>
+        <p class="text-on-surface-variant text-body-md pr-8">The next generation of competitive and social gaming starts here.</p>
+      </div>
+      <div>
+        <h4 class="text-label-caps font-label-caps text-on-tertiary-fixed mb-6">Quick Links</h4>
+        <ul class="space-y-4">
+          <li><a class="text-on-surface-variant hover:text-secondary-fixed-dim transition-colors" href="#">Store Location</a></li>
+          <li><a class="text-on-surface-variant hover:text-secondary-fixed-dim transition-colors" href="#">Opening Hours</a></li>
+          <li><a class="text-on-surface-variant hover:text-secondary-fixed-dim transition-colors" href="#">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-label-caps font-label-caps text-on-tertiary-fixed mb-6">Legal</h4>
+        <ul class="space-y-4">
+          <li><a class="text-on-surface-variant hover:text-secondary-fixed-dim transition-colors" href="#">Privacy Policy</a></li>
+          <li><a class="text-on-surface-variant hover:text-secondary-fixed-dim transition-colors" href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-label-caps font-label-caps text-on-tertiary-fixed mb-6">Connect</h4>
+        <div class="flex gap-4">
+          <a class="w-10 h-10 glass glass-border rounded-lg flex items-center justify-center hover:text-primary transition-all text-white" href="#">
+            <span class="material-symbols-outlined">share</span>
+          </a>
+          <a class="w-10 h-10 glass glass-border rounded-lg flex items-center justify-center hover:text-primary transition-all text-white" href="#">
+            <span class="material-symbols-outlined">videogame_asset</span>
+          </a>
+          <a class="w-10 h-10 glass glass-border rounded-lg flex items-center justify-center hover:text-primary transition-all text-white" href="#">
+            <span class="material-symbols-outlined">forum</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="max-w-container-max mx-auto px-margin-desktop mt-12 pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
+      <p class="text-label-caps font-label-caps text-on-surface-variant">© 2024 GLORIOUS GAMING HUB. ALL RIGHTS RESERVED.</p>
+      <div class="flex gap-4">
+        <span class="material-symbols-outlined text-on-surface-variant opacity-50">payment</span>
+        <span class="material-symbols-outlined text-on-surface-variant opacity-50">contactless</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  
+  <script>
+    // Safe smooth scroll to specific sections
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (href === '#' || !href.startsWith('#')) return;
+        e.preventDefault();
+        try {
+          const target = document.querySelector(href);
+          if (target) {
+            target.scrollIntoView({
+              behavior: 'smooth'
+            });
+          }
+        } catch (err) {
+          console.warn('Invalid selector:', href);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
